@@ -1,0 +1,82 @@
+.statusbar {
+  width: 100%;
+  background: var(--bg-raised);
+  border-bottom: 1px solid var(--border-hairline);
+  overflow: hidden;
+  height: 34px;
+  display: flex;
+  align-items: center;
+}
+
+.statusbar__track {
+  display: flex;
+  width: max-content;
+  animation: scroll-ticker 38s linear infinite;
+}
+
+.statusbar:hover .statusbar__track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statusbar__track {
+    animation: none;
+  }
+  .statusbar__group:nth-child(2) {
+    display: none;
+  }
+}
+
+.statusbar__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.statusbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  border-right: 1px solid var(--border-hairline);
+  height: 34px;
+}
+
+.statusbar__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-live);
+  box-shadow: 0 0 0 0 rgba(79, 174, 122, 0.6);
+  animation: pulse-dot 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(79, 174, 122, 0.5); }
+  50% { box-shadow: 0 0 0 4px rgba(79, 174, 122, 0); }
+}
+
+.statusbar__label {
+  color: var(--text-tertiary);
+}
+
+.statusbar__value {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.statusbar__clock {
+  color: var(--accent-amber);
+  min-width: 70px;
+  display: inline-block;
+}
+
+@keyframes scroll-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
